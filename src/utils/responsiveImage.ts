@@ -1,28 +1,29 @@
 const RASTER_EXT = /\.(png|jpe?g|webp)$/i;
 
-/** 400w covers ~330px card slots at 1x; 640w covers 2x retina. */
-export const CARD_IMAGE_WIDTHS = [400, 640] as const;
-export const CARD_IMAGE_SIZES = '(min-width: 1024px) 330px, (min-width: 640px) 50vw, 100vw';
-/** 512w matches hero slider display (~487px at 1x); 640/960 for larger viewports and retina. */
-export const HERO_IMAGE_WIDTHS = [320, 400, 512, 640, 960] as const;
-export const HERO_IMAGE_SIZES = '(min-width: 1024px) 490px, 100vw';
-/** Thumbs ~148px CSS; 320w covers 2x DPR without pulling 640/960. */
-export const THUMB_IMAGE_WIDTHS = [320, 400] as const;
-export const DEFAULT_IMAGE_WIDTHS = [640, 960] as const;
+/**
+ * Screenshots are served at their native file size only.
+ * Downscaled 320–960 variants looked soft when the layout stretched them.
+ */
+export const CARD_IMAGE_WIDTHS = [] as const;
+export const CARD_IMAGE_SIZES = '(min-width: 1024px) 720px, 100vw';
+export const HERO_IMAGE_WIDTHS = [] as const;
+export const HERO_IMAGE_SIZES = '(min-width: 1024px) 720px, 100vw';
+export const THUMB_IMAGE_WIDTHS = [] as const;
+export const DEFAULT_IMAGE_WIDTHS = [] as const;
 
 export function stripRasterExt(src: string): string {
   return src.replace(RASTER_EXT, '');
 }
 
-export function webpSrc(src: string, width: number): string {
-  return `${stripRasterExt(src)}-${width}.webp`;
+/** Always the master asset — never a width-suffixed derivative. */
+export function webpSrc(src: string, _width?: number): string {
+  return src.replace(/-\d+(?=\.webp$)/i, '');
 }
 
-export function responsiveSrcSet(src: string, widths: readonly number[] = DEFAULT_IMAGE_WIDTHS): string {
-  return widths.map((width) => `${webpSrc(src, width)} ${width}w`).join(', ');
+export function responsiveSrcSet(_src: string, _widths: readonly number[] = DEFAULT_IMAGE_WIDTHS): string {
+  return '';
 }
 
-/** Smallest variant — used as img src so Lighthouse and no-srcset clients get the right size. */
-export function defaultWebpSrc(src: string, widths: readonly number[]): string {
-  return webpSrc(src, widths[0] ?? 640);
+export function defaultWebpSrc(src: string, _widths?: readonly number[]): string {
+  return webpSrc(src);
 }

@@ -8,7 +8,7 @@ articlePublished: "2026-01-01"
 heroImage:
   src: "/images/showcase/arc-gameplay-outdoor.webp"
   alt: "Outdoor gameplay HUD used as requirements guide hero"
-ogImage: "/images/showcase/arc-gameplay-outdoor-640.webp"
+ogImage: "/images/showcase/arc-gameplay-outdoor.webp"
 ---
 
 # System requirements

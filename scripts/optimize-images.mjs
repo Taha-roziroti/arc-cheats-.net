@@ -1,39 +1,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import sharp from 'sharp';
 
+/**
+ * Showcase and hero photos are used at native resolution only.
+ * Width-suffixed copies (320–960) were upscaled in the layout and looked soft.
+ */
 const root = process.cwd();
-const widths = [320, 400, 512, 640, 960];
 const dirs = ['public/images/showcase', 'public/images/hero'];
 
-async function optimizeDir(relativeDir, { pngOnly = true } = {}) {
+for (const relativeDir of dirs) {
   const dir = path.join(root, relativeDir);
-  if (!fs.existsSync(dir)) return;
-
-  const files = fs.readdirSync(dir).filter((file) => {
-    if (/-\d+\.webp$/i.test(file)) return false;
-    if (pngOnly) return /\.png$/i.test(file);
-    return /\.(png|webp)$/i.test(file);
-  });
-
-  for (const file of files) {
-    const input = path.join(dir, file);
-    const base = file.replace(/\.(png|webp)$/i, '');
-
-    for (const width of widths) {
-      const output = path.join(dir, `${base}-${width}.webp`);
-      await sharp(input)
-        .resize({ width, withoutEnlargement: true })
-        .webp({ quality: 82, effort: 4 })
-        .toFile(output);
-      console.log(`Wrote ${path.relative(root, output)}`);
-    }
+  if (!fs.existsSync(dir)) continue;
+  for (const file of fs.readdirSync(dir)) {
+    if (!/-\d+\.webp$/i.test(file)) continue;
+    fs.unlinkSync(path.join(dir, file));
+    console.log(`Removed ${path.join(relativeDir, file)}`);
   }
 }
 
-for (const dir of dirs) {
-  const pngOnly = dir !== 'public/images/showcase' && dir !== 'public/images/hero';
-  await optimizeDir(dir, { pngOnly });
-}
-
-console.log('Image optimization complete.');
+console.log('Image optimization complete (masters only).');

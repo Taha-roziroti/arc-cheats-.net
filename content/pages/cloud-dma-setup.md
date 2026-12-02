@@ -9,7 +9,7 @@ articlePublished: "2026-01-01"
 heroImage:
   src: "/images/showcase/arc-gameplay-indoor.webp"
   alt: "Indoor breach screenshot for setup guide"
-ogImage: "/images/showcase/arc-gameplay-indoor-640.webp"
+ogImage: "/images/showcase/arc-gameplay-indoor.webp"
 ---
 
 # Cloud DMA setup on Windows
